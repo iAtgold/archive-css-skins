@@ -148,6 +148,7 @@ a:active {
 button,
 .actions a,
 input[type="submit"] {
+    display: inline-block;
     background-color: var(--blue-10);
     color: var(--base-01);
     border: 1px solid var(--blue-10);
@@ -155,13 +156,14 @@ input[type="submit"] {
     padding: 6px 11px;
 }
 
-button:hover
+button:hover,
 .actions a:hover,
 input[type="submit"]:hover {
     background-image: none;
     background-color: var(--blue-09);
     border: 1px solid var(--blue-09);
 }
+
 
 /* unsure which classes will use these atm */
 /* font-mono: Menlo, Monaco, 'Courier New', monospace; */
