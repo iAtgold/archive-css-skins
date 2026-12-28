@@ -85,7 +85,9 @@
 
     /* font text / values */
 
-
+    --font-mono: Menlo, Monaco, 'Courier New', monospace;
+    --font-weight: normal;
+    --font-size: 12px;
 
     /* icons */
 }
