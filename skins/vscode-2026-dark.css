@@ -138,6 +138,7 @@ body {
 
 a {
     color: var(--blue-04);
+    text-decoration: none;
 }
 
 a:hover, 
@@ -164,7 +165,45 @@ input[type="submit"]:hover {
     border: 1px solid var(--blue-09);
 }
 
+.dropdown {
+    position: relative;
+}
 
+.dropdown .menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 100;
+    background-color: var(--base-26);
+    border: 1px solid var(--base-22);
+    padding: 0px 0px;
+}
+
+.dropdown:hover .menu,
+.dropdown.open .menu {
+    display: block;
+} 
+
+.dropdown .menu li {
+    list-style: none;
+    margin: 0;
+}
+
+.dropdown .menu a {
+    display: block;
+    background-color: transparent;
+    border: 1px solid transparent;
+    padding: 4px 48px 4px 12px;
+    white-space: nowrap;
+    color: var(--base-05)
+}
+
+.dropdown .menu a:hover {
+    background-color: var(--blue-10);
+    border: 1px solid var(--blue-10);
+    color: var(--base-01)
+}
 /* unsure which classes will use these atm */
 /* font-mono: Menlo, Monaco, 'Courier New', monospace; */
 
