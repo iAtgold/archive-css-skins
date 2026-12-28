@@ -128,13 +128,39 @@
     --icon-policy: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_verified_user_white_24dp.png");
     --icon-volunteer: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_favorite_white_24dp.png"); */
 }
-
-html {
+body {
     background-color: var(--base-30);
+    color: var(--base-05);
+    font-family: BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Helvetica Neue", Ubuntu, "Droid Sans", sans-serif;
+    font-size: var(--s-13);
+    font-weight: var(--w-normal);
 }
 
-body {
-    font-family: BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Helvetica Neue", Ubuntu, "Droid Sans", sans-serif;
+a {
+    color: var(--blue-04);
+}
+
+a:hover, 
+a:active {
+    color: var(--blue-03);
+}
+
+button,
+.actions a,
+input[type="submit"] {
+    background-color: var(--blue-10);
+    color: var(--base-01);
+    border: 1px solid var(--blue-10);
+    border-radius: 0px;
+    padding: 6px 11px;
+}
+
+button:hover
+.actions a:hover,
+input[type="submit"]:hover {
+    background-image: none;
+    background-color: var(--blue-09);
+    border: 1px solid var(--blue-09);
 }
 
 /* unsure which classes will use these atm */
