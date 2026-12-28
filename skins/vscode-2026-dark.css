@@ -93,44 +93,25 @@
     --seti-gray: #6D8086;
 
     /* font text / values (still from the figma toolkit) */
-    --font-ui: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe Ui", "Ubuntu", "Droid Sans", sans-serif;
-    --font-mono: Menlo, Monaco, 'Courier New', monospace;
 
-    /* headings */
-    --h1: 500 26px var(--font-ui);
-    --h2: 500 14px var(--font-ui);
-    --h3: 800 13px var(--font-ui);
-    --h4: 700 11px var(--font-ui);
-    --h5: 500 11px var(--font-ui);
-    --h6: 800 11px var(--font-ui);
+    /* weights */
+    --w-normal: 400;
+    --w-medium: 500;
+    --w-bold: 700;
+    --w-heavy: 800;
 
-    /* body */
-    --body-1: 500 13px var(--font-ui);
-    --body-2: 500 12px var(--font-ui);
-
-    /* labels */
-    --label-1: 500 14px var(--font-ui);
-    --label-2: 700 12px var(--font-ui);
-    --label-3: 500 11px var(--font-ui);
-    --label-4: 700 9px var(--font-ui);
-
-    /* markdown */
-    --md-h1: 400 26px var(--font-ui);
-    --md-h2: 400 20px var(--font-ui);
-    --md-h3: 400 15px var(--font-ui);
-    --md-h4: 700 13px var(--font-ui);
-    --md-h5: 700 11px var(--font-ui);
-    --md-h6: 700 9px var(--font-ui);
-    --md-p: 400 13px var(--font-ui);
-
-    /* code */
-    --code-1: 400 12px var(--font-mono);
-    --code-2: 700 12px var(--font-mono);
+    /* sizes */
+    --s-9: 9px;
+    --s-11: 11px;
+    --s-12: 12px;
+    --s-13: 13px;
+    --s-14: 14px;
+    --s-20: 20px;
+    --s-26: 26px;
 
     /* icons (from material-design-icons cdn files: https://cdn.jsdelivr.net/npm/material-design-icons@3.0.1/) */
-    --icon-size: 16px;
 
-    --icon-menu: url("https://cdn.jsdelivr.net/npm/material-design-icons/navigation/2x_web/ic_menu_white_24dp.png");
+    /* --icon-menu: url("https://cdn.jsdelivr.net/npm/material-design-icons/navigation/2x_web/ic_menu_white_24dp.png");
     --icon-book: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_book_white_24dp.png");
     --icon-person: url("https://cdn.jsdelivr.net/npm/material-design-icons/social/2x_web/ic_person_white_24dp.png");
     --icon-movie: url("https://cdn.jsdelivr.net/npm/material-design-icons/av/2x_web/ic_movie_white_24dp.png");
@@ -145,10 +126,17 @@
     --icon-news: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_chrome_reader_mode_white_24dp.png");
     --icon-help: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_help_white_24dp.png");
     --icon-policy: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_verified_user_white_24dp.png");
-    --icon-volunteer: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_favorite_white_24dp.png");
+    --icon-volunteer: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_favorite_white_24dp.png"); */
 }
 
 html {
-
+    background-color: var(--base-30);
 }
+
+body {
+    font-family: BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Helvetica Neue", Ubuntu, "Droid Sans", sans-serif;
+}
+
+/* unsure which classes will use these atm */
+/* font-mono: Menlo, Monaco, 'Courier New', monospace; */
 
