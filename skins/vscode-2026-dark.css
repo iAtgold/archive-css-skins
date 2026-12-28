@@ -83,13 +83,30 @@
     --confetti-clr5: #7DB7F0;
     --confetti-clr6: #BF9AE8;
 
-    /* font text / values */
+    /* font text / values (see Settings > Text Editor > Font (just copied the default there lol)) */
 
     --font-mono: Menlo, Monaco, 'Courier New', monospace;
     --font-weight: normal;
     --font-size: 12px;
 
-    /* icons */
+    /* icons (from material-design-icons cdn files: https://cdn.jsdelivr.net/npm/material-design-icons@3.0.1/) */
+
+    --icon-menu: url("https://cdn.jsdelivr.net/npm/material-design-icons/navigation/2x_web/ic_menu_white_24dp.png");
+    --icon-book: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_book_white_24dp.png");
+    --icon-person: url("https://cdn.jsdelivr.net/npm/material-design-icons/social/2x_web/ic_person_white_24dp.png");
+    --icon-movie: url("https://cdn.jsdelivr.net/npm/material-design-icons/av/2x_web/ic_movie_white_24dp.png");
+    --icon-music: url("https://cdn.jsdelivr.net/npm/material-design-icons/image/2x_web/ic_music_note_white_24dp.png");
+    --icon-desc: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_description_white_24dp.png");
+    --icon-games: url("https://cdn.jsdelivr.net/npm/material-design-icons/hardware/2x_web/ic_videogame_asset_white_24dp.png");
+    --icon-notes: url("https://cdn.jsdelivr.net/npm/material-design-icons/av/2x_web/ic_note_white_24dp.png");
+    --icon-bookmark: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_bookmark_white_24dp.png");
+    --icon-tag: url("https://cdn.jsdelivr.net/npm/material-design-icons/maps/2x_web/ic_local_offer_white_24dp.png");
+    --icon-db: url("https://cdn.jsdelivr.net/npm/material-design-icons/device/2x_web/ic_storage_white_24dp.png");
+    --icon-info: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_info_white_24dp.png");
+    --icon-news: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_chrome_reader_mode_white_24dp.png");
+    --icon-help: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_help_white_24dp.png");
+    --icon-policy: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_verified_user_white_24dp.png");
+    --icon-volunteer: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_favorite_white_24dp.png");
 }
 
 
