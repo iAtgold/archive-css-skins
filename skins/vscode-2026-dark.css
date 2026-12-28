@@ -1,12 +1,94 @@
-/* colors */
+:root {  
+
+    /* colors (lifted from the the actual vscode repo: https://github.com/microsoft/vscode/blob/main/extensions/theme-defaults/themes/2026-dark.json */
+
+    --fg: #BFBFBF;
+    --fg-alt: #8C8C8C;
+    --fg-alt2: #BBBEBF;
+    --fg-alt3: #858889;
+    --fg-alt4: #3a94bc;
+    --fg-alt5: #848484;
+    --fg-off: #555555;
+    --fg-off-alt: #444444;
+    --fg-warn: #E5BA7D;
+    --fg-warn-alt: #CCA700;
+    --fg-warn-alt2: #202020;
+    --fg-err: #F48771;
+    --fg-add: #73C991;
+    --fg-change: #6AB890;
+    --txt-sep-fg: #2A2A2A;
+    --txt-link-fg: #48A0C7;
+    --txt-link-active-fg: #53A5CA;
+    --list-slct-fg: #EDEDED;
+    
+    --bg: #242526; 
+    --bg-alt: #297AA0;
+    --bg-alt2: #307E9F;
+    --bg-alt3: #121314;
+    --bg-alt4: #202122;
+    --bg-on: #313233;
+    --bg-off: #2C2D2E;
+    --bg-warn: #352A05;
+    --bg-err: #3A1D1D;
+    --bg-load: #878889;
+    --btn-bg: #279AA0;
+    --btn-hvr-bg: #2B7DA3;
+    --drp-bg: #191A1B; 
+    --txt-preformat-bg: #262626;
+    --info-bg: #1E3A47;
+    --scroll-bg: #A8A9AA; /* has diff opacities; 85, 90, 9C */
+    --edit-bg: #276782; /* has diff opacities; DD, 60, 50, 80, 90 */
+    --edit-bg-on: #838485; /* has diff ocacity; 4D */
+
+    --bdr: #2A2B2C;
+    --bdr-alt: #333536; 
+    --bdr-alt2: #2E3031;
+    --bdr-warn: #B89500;
+    --bdr-err: #BE1100;
+    --cbox-bdr: #707070;
+    --bg-bdr: #3994BC; /* has diff opacities; 1A, 26, 55, 33, 00 */
+    --chat-bdr: #00000000;
+
+    --wht: #FFFFFF; /* has diff opacities; 10 22, 14, 33, 13, 0F, 26, 32, 18 */
+    --shdw: #191B1D4D;
+
+	--editGutter-bg-add: #72C892;
+	--editGutter-bg-del: #F28772;
+	--diff-add-line-bg: #347D3926;
+    --diff-add-txt-bg: #57AB5A4D;
+    --diff-del-line-bg: #C93C3726;
+    --diff-del-txt-bg: #F470674D;
+
+    --stat-bg-on: #4B4C4D;
+    --stat-bg-hvr: #323233;
+    --stat-bg-err-hvr: #9F250C;
+    --stat-bg-hvr: #2B718F;
+
+    --edit-comm-bg: #E488FA26;
+    --edit-comm-bg-on: #488FAE46;
+
+    --chrt-foreground: #CCCCCC;
+    --chrt-lines: #C8CACC80;
+    --chrt-blu: #57A3F8;
+    --charts-red: #EF8773;
+    --charts-ylw: #E0B97F;
+    --charts-orng: #CD861A;
+    --charts-grn: #86CF86;
+    --charts-prpl: #AD80D7;
+
+    --confetti-clr1: #F28B82;
+    --confetti-clr2: #F2B071;
+    --confetti-clr3: #E8D17A;
+    --confetti-clr4: #8FD19E;
+    --confetti-clr5: #7DB7F0;
+    --confetti-clr6: #BF9AE8;
+
+    /* font text / values */
 
 
 
-/* font text / values */
-
-
-
-/* icons */
+    /* icons */
+}
 
 
 
