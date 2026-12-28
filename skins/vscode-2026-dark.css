@@ -204,6 +204,56 @@ input[type="submit"]:hover {
     border: 1px solid var(--blue-10);
     color: var(--base-01)
 }
+
+#header .user.navigation {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--base-28);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+#header .user.navigation > li > a {
+    display: block;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    font-size: 0;
+    background-color: transparent;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 24px 24px;
+    border: none;
+    opacity: 0.6;
+}
+
+#header .user.navigation > li > a:hover {
+    background-color: transparent;
+    opacity: 1;
+}
+
+#header .user.navigation > li:nth-child(1) > a {
+    background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_account_circle_white_24dp.png");
+}
+
+#header .user.navigation > li:nth-child(2) > a {
+    background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/content/2x_web/ic_create_white_24dp.png");
+}
+
+#header .user.navigation > li:nth-child(3) > a {
+    background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_exit_to_app_white_24dp.png");
+}
+
+#header .user.navigation > .dropdown > .menu {
+    top: auto;
+    bottom: 0;
+    left: 100%;
+}
 /* unsure which classes will use these atm */
 /* font-mono: Menlo, Monaco, 'Courier New', monospace; */
 
