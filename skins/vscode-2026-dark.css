@@ -134,6 +134,7 @@ body {
     font-family: BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Helvetica Neue", Ubuntu, "Droid Sans", sans-serif;
     font-size: var(--s-13);
     font-weight: var(--w-normal);
+    padding-left: 48px;
 }
 
 a {
@@ -205,11 +206,10 @@ input[type="submit"]:hover {
     color: var(--base-01)
 }
 
-#header .user.navigation {
+#header .user.navigation,
+#header .primary.navigation {
     position: fixed;
     left: 0;
-    bottom: 0;
-    z-index: 200;
     display: flex;
     flex-direction: column;
     background-color: var(--base-28);
@@ -218,7 +218,8 @@ input[type="submit"]:hover {
     padding: 0;
 }
 
-#header .user.navigation > li > a {
+#header .user.navigation > li > a,
+#header .primary.navigation > li > a {
     display: block;
     width: 48px;
     height: 48px;
@@ -232,9 +233,20 @@ input[type="submit"]:hover {
     opacity: 0.6;
 }
 
-#header .user.navigation > li > a:hover {
+#header .user.navigation > li > a:hover,
+#header .primary.navigation > li > a:hover {
     background-color: transparent;
     opacity: 1;
+}
+
+#header .user.navigation > li,
+#header .primary.navigation > li {
+    list-style: none;
+}
+
+#header .user.navigation {
+    bottom: 0;
+    z-index: 200;
 }
 
 #header .user.navigation > li:nth-child(1) > a {
@@ -254,6 +266,46 @@ input[type="submit"]:hover {
     bottom: 0;
     left: 100%;
 }
+
+#header .primary.navigation {
+    top: 0;
+    bottom: 0;
+    z-index: 150;
+    width: 48px;
+    display: flex;
+    border-right: 1px solid var(--base-22);
+}
+
+#header .primary.navigation > li:nth-child(1) > a {
+    background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/av/2x_web/ic_library_books_white_24dp.png");
+}
+
+#header .primary.navigation > li:nth-child(2) > a {
+    background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_explore_white_24dp.png");
+}
+
+#header .primary.navigation > li:nth-child(3) > a {
+    background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_search_white_24dp.png");
+}
+
+#header .primary.navigation > li:nth-child(4) > a {
+    background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_info_outline_white_24dp.png");
+}
+
+#header .primary.navigation > .dropdown > .menu {
+    top: 0;
+    bottom: auto;
+    left: 100%;
+}
+
+#header .primary.navigation > li.search {
+    position: fixed;
+    top: 6px;
+    left: 50%;
+    width: 400px;
+    margin-left: -200px;
+}
+
 /* unsure which classes will use these atm */
 /* font-mono: Menlo, Monaco, 'Courier New', monospace; */
 
