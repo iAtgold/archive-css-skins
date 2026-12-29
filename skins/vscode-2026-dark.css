@@ -136,6 +136,7 @@
     --sidebar-w: 240px;
     --icon-s: 24px;
     --row-h: 22px;
+    --statusbar-h: 22px;
 }
 
 body {
@@ -145,6 +146,7 @@ body {
     font-size: var(--s-13);
     font-weight: var(--w-normal);
     padding-top: var(--titlebar-h);
+    padding-bottom: var(--statusbar-h);
     padding-left: var(--activitybar-w);
 }
 
@@ -223,7 +225,8 @@ input[type="submit"]:hover {
 
 /* --- should not be displayed --- */
 
-#skiplinks {
+#skiplinks,
+#greeting > p.icon {
     display: none;
 }
 
@@ -302,6 +305,34 @@ input[type="submit"]:hover {
     background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_favorite_white_24dp.png");
 }
 
+/* --- header --- */
+#header h1.heading {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: var(--titlebar-h);
+    z-index: 255;
+    margin: 0;
+    padding: 0;
+}
+
+#header h1.heading a {
+    display: flex;
+    align-items: center;
+    column-gap: 8px;
+    height: 100%;
+    padding: 0 10px;
+    color: var(--base-05);
+    font-size: var(--s-13);
+    font-weight: var(--w-normal);
+}
+
+#header h1.heading .logo {
+    order: -1;
+    width: 16px;
+    height: 16px;
+}
+
 /* --- user navigation --- */
 
 #header .user.navigation,
@@ -338,7 +369,7 @@ input[type="submit"]:hover {
 }
 
 #header .user.navigation {
-    bottom: 0;
+    bottom: var(--statusbar-h);
     z-index: 200;
 }
 
@@ -364,7 +395,7 @@ input[type="submit"]:hover {
 
 #header .primary.navigation {
     top: var(--titlebar-h);
-    bottom: 0;
+    bottom: var(--statusbar-h);
     z-index: 150;
     width: var(--activitybar-w);
     border-right: 1px solid var(--base-22);
@@ -392,7 +423,7 @@ input[type="submit"]:hover {
     flex-direction: column;
     position: fixed;
     top: var(--titlebar-h);
-    bottom: 0;
+    bottom: var(--statusbar-h);
     left: var(--activitybar-w);
     width: var(--sidebar-w);
     z-index: 140;
@@ -571,25 +602,11 @@ input[type="submit"]:hover {
     font-size: var(--s-13);
 }
 
-#header .primary.navigation > li:nth-child(4) .menu a[href$="/about"]::after {
-    content: "about-us.md";
-}
-
-#header .primary.navigation > li:nth-child(4) .menu a[href$="/admin_posts"]::after {
-    content: "news.md";
-}
-
-#header .primary.navigation > li:nth-child(4) .menu a[href$="/faq"]::after {
-    content: "faq.md";
-}
-
-#header .primary.navigation > li:nth-child(4) .menu a[href$="/wrangling_guidelines"]::after {
-    content: "wrangling-guidelines.md";
-}
-
-#header .primary.navigation > li:nth-child(4) .menu a[href$="/donate"]::after {
-    content: "donate-or-volunteer.md";
-}
+#header .primary.navigation > li:nth-child(4) .menu a[href$="/about"]::after { content: "about-us.md"; }
+#header .primary.navigation > li:nth-child(4) .menu a[href$="/admin_posts"]::after { content: "news.md"; }
+#header .primary.navigation > li:nth-child(4) .menu a[href$="/faq"]::after { content: "faq.md"; }
+#header .primary.navigation > li:nth-child(4) .menu a[href$="/wrangling_guidelines"]::after { content: "wrangling-guidelines.md"; }
+#header .primary.navigation > li:nth-child(4) .menu a[href$="/donate"]::after { content: "donate-or-volunteer.md"; }
 
 #header .primary.navigation > li:nth-child(4) .menu li::after {
     content: "M";
@@ -725,7 +742,125 @@ input[type="submit"]:hover {
     margin-top: 2px;
 }
 
+/* --- footer --- */
 
+#footer {
+    box-sizing: border-box;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: var(--statusbar-h);
+    z-index: 260;
+    background-color: var(--base-28);
+    border-top: 1px solid var(--base-22);
+    color: var(--base-05);
+    font-size: var(--s-12);
+}
+
+#footer > .landmark {
+    display: none;
+}
+
+#footer > .navigation {
+    display: flex;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#footer > .navigation::before {
+    content: "";
+    width: 30px;
+    height: 100%;
+    background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_code_white_24dp.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 14px 14px;
+    opacity: 0.6;
+}
+
+#footer > .navigation > li {
+    position: relative;
+    margin: 0;
+}
+
+#footer .heading {
+    height: var(--statusbar-h);
+    line-height: var(--statusbar-h);
+    margin: 0;
+    padding: 0 8px;
+    font-weight: var(--w-normal);
+    color: var(--base-08);
+    cursor: pointer;
+}
+
+#footer > .navigation > li:hover > .heading,
+#footer > .navigation > li:focus-within > .heading { 
+    background-color: var(--base-18);
+}
+
+#footer > .navigation > li:last-child {
+    margin-left: auto;
+}
+
+#footer .menu {
+    display: none;
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    min-width: 100%;
+    margin: 0 0 2px;
+    padding: 4px 0;
+    list-style: none;
+    background-color: var(--base-26);
+    border: 1px solid var(--base-22);
+    border-radius: 5px;
+}
+
+#footer > .navigation > li:last-child .menu {
+    left: auto;
+    right: 0;
+}
+
+#footer > .navigation > li:hover > .menu,
+#footer > .navigation > li:focus-within > .menu {
+    display: block;
+}
+
+#footer .menu li {
+    margin: 0;
+    padding: 0 12px;
+    line-height: var(--row-h);
+    white-space: nowrap;
+}
+
+#footer .menu a,
+#footer .menu input[type="submit"],
+#footer .menu button {
+    display: inline;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--base-05);
+    font-size: var(--s-12);
+}
+
+#footer .menu li:hover {
+    background-color: var(--blue-10);
+}
+
+#footer .menu li:hover a,
+#footer .menu li:hover input[type="submit"],
+#footer .menu li:hover button {
+    color: var(--base-01);
+}
+
+#footer .menu form {
+    margin: 0;
+}
 /* unsure which classes will use these atm */
 /* font-mono: Menlo, Monaco, 'Courier New', monospace; */
 
