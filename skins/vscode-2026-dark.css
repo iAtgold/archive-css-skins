@@ -1,4 +1,4 @@
-/* thanks https://www.figma.com/community/file/786632241522687494/visual-studio-code-toolkit for everything */
+/* thanks https://www.figma.com/community/file/786632241522687494/visual-studio-code-toolkit for everything (not everything this shit is missing the landing page AND the command center) */
 
 :root {  
 
@@ -134,6 +134,7 @@ body {
     font-family: BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Helvetica Neue", Ubuntu, "Droid Sans", sans-serif;
     font-size: var(--s-13);
     font-weight: var(--w-normal);
+    padding-top: 35px;
     padding-left: 48px;
 }
 
@@ -197,13 +198,13 @@ input[type="submit"]:hover {
     border: 1px solid transparent;
     padding: 4px 48px 4px 12px;
     white-space: nowrap;
-    color: var(--base-05)
+    color: var(--base-05);
 }
 
 .dropdown .menu a:hover {
     background-color: var(--blue-10);
     border: 1px solid var(--blue-10);
-    color: var(--base-01)
+    color: var(--base-01);
 }
 
 #header .user.navigation,
@@ -268,7 +269,7 @@ input[type="submit"]:hover {
 }
 
 #header .primary.navigation {
-    top: 0;
+    top: 35px;
     bottom: 0;
     z-index: 150;
     width: 48px;
@@ -298,13 +299,100 @@ input[type="submit"]:hover {
     left: 100%;
 }
 
-#header .primary.navigation > li.search {
+#header li.search {
     position: fixed;
-    top: 6px;
-    left: 50%;
-    width: 400px;
-    margin-left: -200px;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 35px;
+    z-index: 250;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--base-28);
+    border-bottom: 1px solid var(--base-27);
 }
+
+#header li.search form,
+#header li.search fieldset {
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+#header li.search label {
+    position: absolute;
+    top: 0;
+    right: 100%;
+    margin-right: 8px;
+    width: 48px;
+    height: 24px;
+    font-size: 0;
+    background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/navigation/2x_web/ic_arrow_back_white_24dp.png"), url("https://cdn.jsdelivr.net/npm/material-design-icons/navigation/2x_web/ic_arrow_forward_white_24dp.png");
+    background-repeat: no-repeat;
+    background-position: left center, right center;
+    background-size: 16px 16px, 16px 16px;
+    opacity: 0.8;
+}
+
+#header li.search input[type="text"],
+#header li.search input[type="submit"] {
+    height: 24px;
+    background-color: var(--base-26);
+    border: 1px solid var(--base-20);
+    color: var(--base-05);
+    font-size: var(--s-12);
+    border-radius: 5px;
+    outline: none;
+}
+
+#header li.search input[type="text"] {
+    width: 400px;
+    padding: 0 8px;
+    text-align: center;
+}
+
+#header li.search input[type="submit"] {
+    display: inline-block;
+    padding: 0 10px;
+    margin-left: 6px;
+}
+
+#header li.search input[type="text"]:hover,
+#header li.search input[type="text"]:focus, 
+#header li.search input[type="submit"]:hover { 
+    background-color: var(--base-25);
+    border-color: var(--base-17);
+}
+
+#header li.search input[type="text"]:focus {
+    text-align: left;
+}
+
+#header li.search form p {
+    position: relative;
+}
+
+#header li.search [role="tooltip"] {
+    position: absolute;
+    left: -999em;
+    z-index: 300;
+    padding: 6px 8px;
+    background-color: var(--base-26);
+    border: 1px solid var(--base-22);
+    color: var(--base-08);
+    font-size: var(--s-12);
+}
+
+#header li.search input:focus + [role="tooltip"] {
+    left: 0;
+    right: auto;
+    width: 418px;
+    box-sizing: border-box;
+    top: 100%;
+    margin-top: 2px;
+}
+
 
 /* unsure which classes will use these atm */
 /* font-mono: Menlo, Monaco, 'Courier New', monospace; */
