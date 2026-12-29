@@ -127,15 +127,27 @@
     --icon-help: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_help_white_24dp.png");
     --icon-policy: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_verified_user_white_24dp.png");
     --icon-volunteer: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_favorite_white_24dp.png"); */
+
+    /* layout */
+    --titlebar-h: 35px;
+    --search-w: 418px;
+    --search-h: 24px;
+    --activitybar-w: 48px;
+    --sidebar-w: 240px;
+    --icon-s: 24px;
+    --row-h: 22px;
+    --search-w: 418px;
+    --search-h: 24px;
 }
+
 body {
     background-color: var(--base-30);
     color: var(--base-05);
     font-family: BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Helvetica Neue", Ubuntu, "Droid Sans", sans-serif;
     font-size: var(--s-13);
     font-weight: var(--w-normal);
-    padding-top: 35px;
-    padding-left: 48px;
+    padding-top: var(--titlebar-h);
+    padding-left: var(--activitybar-w);
 }
 
 a {
@@ -222,14 +234,14 @@ input[type="submit"]:hover {
 #header .user.navigation > li > a,
 #header .primary.navigation > li > a {
     display: block;
-    width: 48px;
-    height: 48px;
+    width: var(--activitybar-w);
+    height: var(--activitybar-w);
     padding: 0;
     font-size: 0;
     background-color: transparent;
     background-repeat: no-repeat;
     background-position: center;
-    background-size: 24px 24px;
+    background-size: var(--icon-s) var(--icon-s);
     border: none;
     opacity: 0.6;
 }
@@ -269,34 +281,86 @@ input[type="submit"]:hover {
 }
 
 #header .primary.navigation {
-    top: 35px;
+    top: var(--titlebar-h);
     bottom: 0;
     z-index: 150;
-    width: 48px;
+    width: var(--activitybar-w);
     display: flex;
     border-right: 1px solid var(--base-22);
 }
 
-#header .primary.navigation > li:nth-child(1) > a {
-    background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/av/2x_web/ic_library_books_white_24dp.png");
+#header .primary.navigation > li:nth-child(1) > a { background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/av/2x_web/ic_library_books_white_24dp.png");
+}
+#header .primary.navigation > li:nth-child(2) > a { background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_explore_white_24dp.png");
+}
+#header .primary.navigation > li:nth-child(3) > a { background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_search_white_24dp.png");
+}
+#header .primary.navigation > li:nth-child(4) > a { background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_info_outline_white_24dp.png");
 }
 
-#header .primary.navigation > li:nth-child(2) > a {
-    background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_explore_white_24dp.png");
+#header:has(.primary.navigation > .dropdown.open) ~ #inner {
+    padding-left: var(--sidebar-w);
 }
 
-#header .primary.navigation > li:nth-child(3) > a {
-    background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_search_white_24dp.png");
+#header .primary.navigation > .dropdown:hover > .menu {
+    display: none;
 }
 
-#header .primary.navigation > li:nth-child(4) > a {
-    background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_info_outline_white_24dp.png");
+#header .primary.navigation > .dropdown.open > .menu {
+    display: block;
+    position: fixed;
+    top: var(--titlebar-h);
+    bottom: 0;
+    left: var(--activitybar-w);
+    width: var(--sidebar-w);
+    z-index: 140;
+    margin: 0;
+    padding: 0;
+    background-color: var(--base-28);
+    border: none;
+    border-right: 1px solid var(--base-22);
+    overflow-y: auto;
 }
 
-#header .primary.navigation > .dropdown > .menu {
-    top: 0;
-    bottom: auto;
-    left: 100%;
+#header .primary.navigation > .dropdown > .menu::before {
+    display: block;
+    height: var(--titlebar-h);
+    line-height: var(--titlebar-h);
+    padding: 0 20px;
+    color: var(--base-05);
+    font-size: var(--s-11);
+    font-weight: var(--w-medium);
+    text-transform: uppercase;
+}
+
+#header .primary.navigation > li:nth-child(1) > .menu::before { content: "Explorer"; }
+#header .primary.navigation > li:nth-child(2) > .menu::before { content: "Remote Explorer"; }
+#header .primary.navigation > li:nth-child(3) > .menu::before { content: "Search"; }
+#header .primary.navigation > li:nth-child(4) > .menu::before { content: "Source Control"; }
+
+#header .primary.navigation .menu a {
+    display: block;
+    height: var(--row-h);
+    line-height: var(--row-h);
+    padding: 0 20px;
+    border: none;
+    background-color: transparent;
+    color: var(--base-05);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#header .primary.navigation .menu a:hover { 
+    background-color: #FFFFFF14;
+    color: var(--base-05);
+    border: none;
+}
+
+#header .primary.navigation > .dropdown.open > a {
+    opacity: 1;
+    background-color: var(--base-19);
+    box-shadow: inset 2px 0 0 var(--base-05);
 }
 
 #header li.search {
@@ -304,7 +368,7 @@ input[type="submit"]:hover {
     top: 0;
     left: 0;
     right: 0;
-    height: 35px;
+    height: var(--titlebar-h);
     z-index: 250;
     display: flex;
     align-items: center;
@@ -326,7 +390,7 @@ input[type="submit"]:hover {
     right: 100%;
     margin-right: 8px;
     width: 48px;
-    height: 24px;
+    height: var(--search-h);
     font-size: 0;
     background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/navigation/2x_web/ic_arrow_back_white_24dp.png"), url("https://cdn.jsdelivr.net/npm/material-design-icons/navigation/2x_web/ic_arrow_forward_white_24dp.png");
     background-repeat: no-repeat;
@@ -337,7 +401,7 @@ input[type="submit"]:hover {
 
 #header li.search input[type="text"],
 #header li.search input[type="submit"] {
-    height: 24px;
+    height: var(--search-h);
     background-color: var(--base-26);
     border: 1px solid var(--base-20);
     color: var(--base-05);
@@ -347,7 +411,8 @@ input[type="submit"]:hover {
 }
 
 #header li.search input[type="text"] {
-    width: 400px;
+    box-sizing: border-box;
+    width: var(--search-w);
     padding: 0 8px;
     text-align: center;
 }
@@ -387,7 +452,7 @@ input[type="submit"]:hover {
 #header li.search input:focus + [role="tooltip"] {
     left: 0;
     right: auto;
-    width: 418px;
+    width: var(--search-w);
     box-sizing: border-box;
     top: 100%;
     margin-top: 2px;
