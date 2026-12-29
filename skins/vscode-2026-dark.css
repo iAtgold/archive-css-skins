@@ -373,17 +373,9 @@ input[type="submit"]:hover {
     z-index: 200;
 }
 
-#header .user.navigation > li:nth-child(1) > a {
-    background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_account_circle_white_24dp.png");
-}
-
-#header .user.navigation > li:nth-child(2) > a {
-    background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/content/2x_web/ic_create_white_24dp.png");
-}
-
-#header .user.navigation > li:nth-child(3) > a {
-    background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_exit_to_app_white_24dp.png");
-}
+#header .user.navigation > li:nth-child(1) > a { background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_account_circle_white_24dp.png"); }
+#header .user.navigation > li:nth-child(2) > a { background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/content/2x_web/ic_create_white_24dp.png"); }
+#header .user.navigation > li:nth-child(3) > a { background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_exit_to_app_white_24dp.png");}
 
 #header .user.navigation > .dropdown > .menu {
     top: auto;
@@ -401,14 +393,10 @@ input[type="submit"]:hover {
     border-right: 1px solid var(--base-22);
 }
 
-#header .primary.navigation > li:nth-child(1) > a { background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/av/2x_web/ic_library_books_white_24dp.png");
-}
-#header .primary.navigation > li:nth-child(2) > a { background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_explore_white_24dp.png");
-}
-#header .primary.navigation > li:nth-child(3) > a { background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_search_white_24dp.png");
-}
-#header .primary.navigation > li:nth-child(4) > a { background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_info_outline_white_24dp.png");
-}
+#header .primary.navigation > li:nth-child(1) > a { background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/av/2x_web/ic_library_books_white_24dp.png"); }
+#header .primary.navigation > li:nth-child(2) > a { background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_explore_white_24dp.png"); }
+#header .primary.navigation > li:nth-child(3) > a { background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_search_white_24dp.png"); }
+#header .primary.navigation > li:nth-child(4) > a { background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_info_outline_white_24dp.png"); }
 
 #header:has(.primary.navigation > .dropdown.open) ~ #inner {
     padding-left: var(--sidebar-w);
@@ -554,9 +542,7 @@ input[type="submit"]:hover {
     display: block;
 }
 
-#header .primary.navigation > li:nth-child(3) > .menu::after {
-    content: "Search";
-}
+#header .primary.navigation > li:nth-child(3) > .menu::after { content: "Search"; }
 
 #header .primary.navigation > li:nth-child(3) .menu li:first-child {
     margin-top: 78px;
