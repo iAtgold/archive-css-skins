@@ -92,6 +92,14 @@
     --seti-white: #D4D7D6;
     --seti-gray: #6D8086;
 
+    /* syntax colors */
+    --syn-comment: #8B949E;
+    --syn-key: #7EE787;
+    --syn-string: #A5D6FF;
+    --syn-number: #79C0FF;
+    --syn-text: #C9D1D9;
+    --syn-guide: #8384854D;
+
     /* font text / values (still from the figma toolkit) */
 
     /* weights */
@@ -208,7 +216,9 @@ input[type="submit"]:hover {
 /* --- should not be displayed --- */
 
 #skiplinks,
-#greeting > p.icon {
+#greeting > p.icon,
+#modal-bg,
+#modal-wrap {
     display: none;
 }
 
@@ -776,8 +786,8 @@ input[type="submit"]:hover {
 #main.works-search::before     { content: "Search Results"; }
 #main.bookmarks-index::before  { content: "Bookmarks.md"; }
 #main.tags-show::before        { content: "Tag.md"; }
-#main.media-index::before      { content: "Fandoms.md"; }
-#main.fandoms-index::before    { content: "Fandom-list.md"; }
+#main.media-index::before      { content: "fandoms.json"; }
+#main.fandoms-index::before    { content: "fandom-list.json"; }
 #main.users-show::before       { content: "Dashboard"; }
 #main.readings-index::before   { content: "History"; }
 #main.admin_posts-index::before,
@@ -1074,9 +1084,92 @@ input[type="submit"]:hover {
 
 /* --- /media --- */
 
+#main.media-index {
+    padding: 8px 16px 8px 64px;
+    font-family: Menlo, Monaco, "Courier New", monospace;
+    font-size: var(--s-12);
+    line-height: 18px;
+    color: var(--syn-text);
+}
 
+#main.media-index .heading {
+    margin: 0;
+    font-size: var(--s-12);
+    font-weight: var(--w-normal);
+}
 
+#main.media-index ul.media,
+#main.media-index ol.index,
+#main.media-index li.medium {
+    display: block;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
 
-/* unsure which classes will use these atm */
-/* font-mono: Menlo, Monaco, 'Courier New', monospace; */
+/* // Fandoms */
+#main.media-index > .heading {
+    color: var(--syn-comment);
+}
 
+#main.media-index > .heading::before {
+    content: "// ";
+}
+
+/* "Medium": [ */
+#main.media-index h3.heading a {
+    color: var(--syn-key);
+}
+
+#main.media-index h3.heading::after {
+    content: ": [";
+}
+
+/* quotes around keys and strings */
+#main.media-index h3.heading a::before,
+#main.media-index h3.heading a::after,
+#main.media-index ol.index a::before,
+#main.media-index ol.index a::after {
+    content: '\22';
+}
+
+/* indented lines + indent guide */
+#main.media-index ol.index li,
+#main.media-index p.actions {
+    margin: 0;
+    padding-left: 28px;
+    box-shadow: inset 1px 0 0 var(--syn-guide);
+}
+
+/* "Fandom" (count), */
+#main.media-index ol.index li {
+    color: var(--syn-number);
+}
+
+#main.media-index ol.index a {
+    color: var(--syn-string);
+}
+
+#main.media-index ol.index li::after {
+    content: ",";
+    color: var(--syn-text);
+}
+
+/* // All Medium... */
+#main.media-index p.actions a {
+    display: inline;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--syn-comment);
+}
+
+#main.media-index p.actions a::before {
+    content: "// ";
+}
+
+/* ], */
+#main.media-index li.medium::after {
+    content: "],";
+    display: block;
+}
