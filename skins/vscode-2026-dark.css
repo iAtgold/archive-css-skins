@@ -136,8 +136,6 @@
     --sidebar-w: 240px;
     --icon-s: 24px;
     --row-h: 22px;
-    --search-w: 418px;
-    --search-h: 24px;
 }
 
 body {
@@ -339,11 +337,6 @@ input[type="submit"]:hover {
     opacity: 1;
 }
 
-#header .user.navigation > li,
-#header .primary.navigation > li {
-    list-style: none;
-}
-
 #header .user.navigation {
     bottom: 0;
     z-index: 200;
@@ -374,7 +367,6 @@ input[type="submit"]:hover {
     bottom: 0;
     z-index: 150;
     width: var(--activitybar-w);
-    display: flex;
     border-right: 1px solid var(--base-22);
 }
 
@@ -412,6 +404,8 @@ input[type="submit"]:hover {
     overflow-y: auto;
 }
 
+/* --- sidebar --- */
+
 #header .primary.navigation > .dropdown > .menu::before {
     display: block;
     height: var(--titlebar-h);
@@ -424,8 +418,6 @@ input[type="submit"]:hover {
     order: -2; 
 }
 
-/* --- sidebar --- */
-
 #header .primary.navigation > .dropdown > .menu::after  { order: -1; }
 
 #header .primary.navigation > li:nth-child(1) > .menu::before { content: "Explorer"; }
@@ -434,7 +426,9 @@ input[type="submit"]:hover {
 #header .primary.navigation > li:nth-child(4) > .menu::before { content: "Source Control"; }
 
 #header .primary.navigation > li:nth-child(1) > .menu::after,
-#header .primary.navigation > li:nth-child(2) > .menu::after {
+#header .primary.navigation > li:nth-child(2) > .menu::after,
+#header .primary.navigation > li:nth-child(3) .menu li:nth-child(2)::after,
+#header .primary.navigation > li:nth-child(4) .menu li:nth-child(2)::before {
     display: block;
     height: var(--row-h);
     line-height: var(--row-h);
@@ -449,8 +443,17 @@ input[type="submit"]:hover {
     background-size: 16px 16px;
 }
 
+#header .primary.navigation > li:nth-child(3) .menu li:nth-child(2)::after,
+#header .primary.navigation > li:nth-child(4) .menu li:nth-child(2)::before {
+    position: absolute;
+    top: -44px;
+    left: 0;
+    right: 0;
+}
+
 #header .primary.navigation > li:nth-child(3) > .menu::after,
-#header .primary.navigation > li:nth-child(4) > .menu::after {
+#header .primary.navigation > li:nth-child(4) > .menu::after,
+#header .primary.navigation > li:nth-child(3) .menu li:first-child::before {
     display: block;
     height: var(--search-h);
     line-height: var(--row-h);
@@ -470,6 +473,15 @@ input[type="submit"]:hover {
 }
 
 #header .primary.navigation .menu a {
+    display: block;
+    height: var(--row-h);
+    line-height: var(--row-h);
+    border: none;
+    background-color: transparent;
+    color: var(--base-05);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     padding: 0 12px 0 40px;
     background-repeat: no-repeat;
     background-position: 20px center;
@@ -480,7 +492,8 @@ input[type="submit"]:hover {
     content: "Archive-of-our-Own";
 }
 
-#header .primary.navigation > li:nth-child(1) .menu li::before {
+#header .primary.navigation > li:nth-child(1) .menu li::before,
+#header .primary.navigation > li:nth-child(3) .menu a::before {
     content: "";
     position: absolute;
     top: 0;
@@ -490,13 +503,7 @@ input[type="submit"]:hover {
     background-color: var(--base-17);
 }
 
-#header .primary.navigation > li:nth-child(2) > .menu::after {
-    content: "Remotes (Archive/OTW)";
-}
-
-#header .primary.navigation > li:nth-child(2) .menu a {
-    background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/hardware/2x_web/ic_computer_white_24dp.png");
-}
+#header .primary.navigation > li:nth-child(2) > .menu::after { content: "Remotes (Archive/OTW)"; }
 
 #header .primary.navigation > li:nth-child(2) .menu li::after {
     content: "";
@@ -528,18 +535,8 @@ input[type="submit"]:hover {
     content: "Replace";
     position: absolute;
     top: -78px;
-    left: 20px;
-    right: 12px;
-    height: var(--search-h);
-    line-height: var(--row-h);
-    padding: 0 6px;
-    background-color: var(--base-26);
-    border: 1px solid var(--base-20);
-    border-radius: 5px;
-    color: var(--base-08); 
-    font-size: var(--s-13);
-    white-space: nowrap;
-    overflow: hidden;
+    left: 0;
+    right: 0;
 }
 
 #header .primary.navigation > li:nth-child(3) .menu li:nth-child(2)::before {
@@ -555,34 +552,7 @@ input[type="submit"]:hover {
     white-space: nowrap;
 }
 
-#header .primary.navigation > li:nth-child(3) .menu li:nth-child(2)::after {
-    content: "archive-of-our-own";
-    position: absolute;
-    top: -44px;
-    left: 0;
-    right: 0;
-    height: var(--row-h);
-    line-height: var(--row-h);
-    padding: 0 0 0 22px;
-    color: var(--base-05);
-    font-size: var(--s-11);
-    font-weight: var(--w-bold);
-    text-transform: uppercase;
-    background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/navigation/2x_web/ic_expand_more_white_24dp.png");
-    background-repeat: no-repeat;
-    background-position: 4px center;
-    background-size: 16px 16px;
-}
-
-#header .primary.navigation > li:nth-child(3) .menu a::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 12px;
-    width: 1px;
-    background-color: var(--base-17);
-}
+#header .primary.navigation > li:nth-child(3) .menu li:nth-child(2)::after { content: "archive-of-our-own"; }
 
 #header .primary.navigation > li:nth-child(4) > .menu::after {
     content: "Message (Ctrl+Enter to commit)";
@@ -632,24 +602,7 @@ input[type="submit"]:hover {
     font-weight: var(--w-bold);
 }
 
-#header .primary.navigation > li:nth-child(4) .menu li:nth-child(2)::before {
-    content: "Changes";
-    position: absolute;
-    top: -44px;
-    left: 0;
-    right: 0;
-    height: var(--row-h);
-    line-height: var(--row-h);
-    padding: 0 0 0 22px;
-    color: var(--base-05);
-    font-size: var(--s-11);
-    font-weight: var(--w-bold);
-    text-transform: uppercase;
-    background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/navigation/2x_web/ic_expand_more_white_24dp.png");
-    background-repeat: no-repeat;
-    background-position: 4px center;
-    background-size: 16px 16px;
-}
+#header .primary.navigation > li:nth-child(4) .menu li:nth-child(2)::before { content: "Changes"; }
 
 #header .primary.navigation > li:nth-child(4) .menu li:first-child::before {
     content: "Commit";
@@ -663,18 +616,6 @@ input[type="submit"]:hover {
     background-color: var(--blue-10);
     color: var(--base-01);
     font-size: var(--s-13);
-}
-
-#header .primary.navigation .menu a {
-    display: block;
-    height: var(--row-h);
-    line-height: var(--row-h);
-    border: none;
-    background-color: transparent;
-    color: var(--base-05);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
 }
 
 #header .primary.navigation .menu a:hover { 
