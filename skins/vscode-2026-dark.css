@@ -110,6 +110,7 @@
     --s-26: 26px;
 
     /* layout */
+    --tabs-h: 24px;
     --titlebar-h: 35px;
     --search-w: 418px;
     --search-h: 24px;
@@ -623,7 +624,10 @@ input[type="submit"]:hover {
     box-shadow: inset 2px 0 0 var(--base-05);
 }
 
+/* command center */
+
 #header li.search {
+    box-sizing: border-box;
     position: fixed;
     top: 0;
     left: 0;
@@ -717,6 +721,67 @@ input[type="submit"]:hover {
     top: 100%;
     margin-top: 2px;
 }
+
+/* --- editor tab --- */
+
+#inner { 
+    padding-top: var(--tabs-h);
+}
+
+#inner::before {
+    box-sizing: border-box;
+    content: "";
+    position: fixed;
+    top: var(--titlebar-h);
+    left: var(--activitybar-w);
+    right: 0;
+    height: var(--tabs-h);
+    z-index: 100;
+    background-color: var(--base-28);
+    border-bottom: 1px solid var(--base-25);
+}
+
+#main::before {
+    min-width: 120px;
+    padding: 0 30px 0 10px;
+    background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/navigation/2x_web/ic_close_white_24dp.png");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 12px 12px;
+    content: "Untitled-1";
+    position: fixed;
+    top: var(--titlebar-h);
+    left: var(--activitybar-w);
+    height: var(--tabs-h);
+    line-height: var(--tabs-h);
+    z-index: 101;
+    background-color: var(--base-30);
+    border-right: 1px solid var(--base-22);
+    border-bottom: 1px solid var(--base-30);
+    border-top: 1px solid var(--blue-07);
+    box-sizing: border-box;
+    color: var(--base-05);
+    font-size: var(--s-13);
+}
+
+#header:has(.primary.navigation > .dropdown.open) ~ #inner::before,
+#header:has(.primary.navigation > .dropdown.open) ~ #inner #main::before {
+    margin-left: var(--sidebar-w);
+}
+
+#main.docs.index::before       { content: "Welcome"; }
+#main.works-show::before,
+#main.chapters-show::before    { content: "Work.md"; }
+#main.works-index::before      { content: "Works"; }
+#main.works-search::before     { content: "Search Results"; }
+#main.bookmarks-index::before  { content: "Bookmarks.md"; }
+#main.tags-show::before        { content: "Tag.md"; }
+#main.media-index::before      { content: "Fandoms.md"; }
+#main.fandoms-index::before    { content: "Fandom-list.md"; }
+#main.users-show::before       { content: "Dashboard"; }
+#main.readings-index::before   { content: "History"; }
+#main.admin_posts-index::before,
+#main.admin_posts-show::before { content: "News.md"; }
 
 /* --- footer --- */
 
@@ -1006,6 +1071,10 @@ input[type="submit"]:hover {
     left: 0;
     margin-left: 0;
 }
+
+/* --- /media --- */
+
+
 
 
 /* unsure which classes will use these atm */
