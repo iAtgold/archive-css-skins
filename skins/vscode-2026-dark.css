@@ -150,6 +150,8 @@ body {
     padding-left: var(--activitybar-w);
 }
 
+/* --- buttons & links --- */
+
 a {
     color: var(--blue-04);
     text-decoration: none;
@@ -178,6 +180,8 @@ input[type="submit"]:hover {
     background-color: var(--blue-09);
     border: 1px solid var(--blue-09);
 }
+
+/* --- dropdown list items --- */
 
 .dropdown {
     position: relative;
@@ -218,6 +222,89 @@ input[type="submit"]:hover {
     border: 1px solid var(--blue-10);
     color: var(--base-01);
 }
+
+/* --- should not be displayed --- */
+
+#skiplinks {
+    display: none;
+}
+
+/* --- icons --- */
+
+#header .primary.navigation .menu a[href$="/media"] {
+    background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/navigation/2x_web/ic_menu_white_24dp.png");
+}
+
+#header .primary.navigation .menu a[href*="/media/Anime"],
+#header .primary.navigation .menu a[href*="/media/Books"],
+#header .primary.navigation .menu a[href*="/media/Cartoons"],
+#header .primary.navigation .menu a[href$="/works"],
+#header .primary.navigation .menu a[href$="/works/search"] {
+    background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_book_white_24dp.png");
+}
+
+#header .primary.navigation .menu a[href*="/media/Celebrities"],
+#header .primary.navigation .menu a[href$="/people/search"] {
+    background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/social/2x_web/ic_person_white_24dp.png");
+}
+
+#header .primary.navigation .menu a[href*="/media/Movies"],
+#header .primary.navigation .menu a[href*="/media/Theater"],
+#header .primary.navigation .menu a[href*="/media/TV"] {
+    background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/av/2x_web/ic_movie_white_24dp.png");
+}
+
+#header .primary.navigation .menu a[href*="/media/Music"] {
+    background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/image/2x_web/ic_music_note_white_24dp.png");
+}
+
+#header .primary.navigation .menu a[href*="/media/Other"] {
+    background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_description_white_24dp.png");
+}
+
+#header .primary.navigation .menu a[href*="/media/Video"] {
+    background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/hardware/2x_web/ic_videogame_asset_white_24dp.png");
+}
+
+#header .primary.navigation .menu a[href*="/media/Uncategorized"] {
+    background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/av/2x_web/ic_note_white_24dp.png");
+}
+
+#header .primary.navigation .menu a[href$="/bookmarks"],
+#header .primary.navigation .menu a[href$="/bookmarks/search"] {
+    background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_bookmark_white_24dp.png");
+}
+
+#header .primary.navigation .menu a[href$="/tags"],
+#header .primary.navigation .menu a[href$="/tags/search"] {
+    background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/maps/2x_web/ic_local_offer_white_24dp.png");
+}
+
+#header .primary.navigation .menu a[href$="/collections"] {
+    background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/device/2x_web/ic_storage_white_24dp.png");
+}
+
+#header .primary.navigation .menu a[href$="/about"] {
+    background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_info_white_24dp.png");
+}
+
+#header .primary.navigation .menu a[href$="/admin_posts"] {
+    background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_chrome_reader_mode_white_24dp.png");
+}
+
+#header .primary.navigation .menu a[href$="/faq"] {
+    background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_help_white_24dp.png");
+}
+
+#header .primary.navigation .menu a[href$="/wrangling_guidelines"] {
+    background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_verified_user_white_24dp.png");
+}
+
+#header .primary.navigation .menu a[href$="/donate"] {
+    background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_favorite_white_24dp.png");
+}
+
+/* --- user navigation --- */
 
 #header .user.navigation,
 #header .primary.navigation {
@@ -280,6 +367,8 @@ input[type="submit"]:hover {
     left: 100%;
 }
 
+/* --- activity bar --- */
+
 #header .primary.navigation {
     top: var(--titlebar-h);
     bottom: 0;
@@ -307,7 +396,8 @@ input[type="submit"]:hover {
 }
 
 #header .primary.navigation > .dropdown.open > .menu {
-    display: block;
+    display: flex;
+    flex-direction: column;
     position: fixed;
     top: var(--titlebar-h);
     bottom: 0;
@@ -331,18 +421,254 @@ input[type="submit"]:hover {
     font-size: var(--s-11);
     font-weight: var(--w-medium);
     text-transform: uppercase;
+    order: -2; 
 }
+
+/* --- sidebar --- */
+
+#header .primary.navigation > .dropdown > .menu::after  { order: -1; }
 
 #header .primary.navigation > li:nth-child(1) > .menu::before { content: "Explorer"; }
 #header .primary.navigation > li:nth-child(2) > .menu::before { content: "Remote Explorer"; }
 #header .primary.navigation > li:nth-child(3) > .menu::before { content: "Search"; }
 #header .primary.navigation > li:nth-child(4) > .menu::before { content: "Source Control"; }
 
+#header .primary.navigation > li:nth-child(1) > .menu::after,
+#header .primary.navigation > li:nth-child(2) > .menu::after {
+    display: block;
+    height: var(--row-h);
+    line-height: var(--row-h);
+    padding: 0 0 0 22px;
+    color: var(--base-05);
+    font-size: var(--s-11);
+    font-weight: var(--w-bold);
+    text-transform: uppercase;
+    background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/navigation/2x_web/ic_expand_more_white_24dp.png");
+    background-repeat: no-repeat;
+    background-position: 4px center;
+    background-size: 16px 16px;
+}
+
+#header .primary.navigation > li:nth-child(3) > .menu::after,
+#header .primary.navigation > li:nth-child(4) > .menu::after {
+    display: block;
+    height: var(--search-h);
+    line-height: var(--row-h);
+    margin: 0 12px 8px 20px;
+    padding: 0 6px;
+    background-color: var(--base-26);
+    border: 1px solid var(--base-20);
+    border-radius: 5px;
+    color: var(--base-08);
+    font-size: var(--s-13);
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+#header .primary.navigation .menu li { 
+    position: relative;
+}
+
+#header .primary.navigation .menu a {
+    padding: 0 12px 0 40px;
+    background-repeat: no-repeat;
+    background-position: 20px center;
+    background-size: 16px 16px;
+}
+
+#header .primary.navigation > li:nth-child(1) > .menu::after {
+    content: "Archive-of-our-Own";
+}
+
+#header .primary.navigation > li:nth-child(1) .menu li::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 12px;
+    width: 1px;
+    background-color: var(--base-17);
+}
+
+#header .primary.navigation > li:nth-child(2) > .menu::after {
+    content: "Remotes (Archive/OTW)";
+}
+
+#header .primary.navigation > li:nth-child(2) .menu a {
+    background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/hardware/2x_web/ic_computer_white_24dp.png");
+}
+
+#header .primary.navigation > li:nth-child(2) .menu li::after {
+    content: "";
+    display: none;
+    position: absolute;
+    top: 3px;
+    right: 10px;
+    width: 16px;
+    height: 16px;
+    background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/navigation/2x_web/ic_arrow_forward_white_24dp.png");
+    background-repeat: no-repeat;
+    background-size: 16px 16px;
+    opacity: 0.8;
+}
+
+#header .primary.navigation > li:nth-child(2) .menu li:hover::after {
+    display: block;
+}
+
+#header .primary.navigation > li:nth-child(3) > .menu::after {
+    content: "Search";
+}
+
+#header .primary.navigation > li:nth-child(3) .menu li:first-child {
+    margin-top: 78px;
+}
+
+#header .primary.navigation > li:nth-child(3) .menu li:first-child::before {
+    content: "Replace";
+    position: absolute;
+    top: -78px;
+    left: 20px;
+    right: 12px;
+    height: var(--search-h);
+    line-height: var(--row-h);
+    padding: 0 6px;
+    background-color: var(--base-26);
+    border: 1px solid var(--base-20);
+    border-radius: 5px;
+    color: var(--base-08); 
+    font-size: var(--s-13);
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+#header .primary.navigation > li:nth-child(3) .menu li:nth-child(2)::before {
+    content: "4 results in 1 page";
+    position: absolute;
+    top: -66px;
+    left: 20px;
+    right: 12px;
+    height: var(--row-h);
+    line-height: var(--row-h);
+    color: var(--base-08);
+    font-size: var(--s-13);
+    white-space: nowrap;
+}
+
+#header .primary.navigation > li:nth-child(3) .menu li:nth-child(2)::after {
+    content: "archive-of-our-own";
+    position: absolute;
+    top: -44px;
+    left: 0;
+    right: 0;
+    height: var(--row-h);
+    line-height: var(--row-h);
+    padding: 0 0 0 22px;
+    color: var(--base-05);
+    font-size: var(--s-11);
+    font-weight: var(--w-bold);
+    text-transform: uppercase;
+    background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/navigation/2x_web/ic_expand_more_white_24dp.png");
+    background-repeat: no-repeat;
+    background-position: 4px center;
+    background-size: 16px 16px;
+}
+
+#header .primary.navigation > li:nth-child(3) .menu a::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 12px;
+    width: 1px;
+    background-color: var(--base-17);
+}
+
+#header .primary.navigation > li:nth-child(4) > .menu::after {
+    content: "Message (Ctrl+Enter to commit)";
+}
+
+#header .primary.navigation > li:nth-child(4) .menu li:first-child {
+    margin-top: 56px;
+}
+
+#header .primary.navigation > li:nth-child(4) .menu a {
+    padding-right: 30px;
+    font-size: 0;
+}
+
+#header .primary.navigation > li:nth-child(4) .menu a::after {
+    font-size: var(--s-13);
+}
+
+#header .primary.navigation > li:nth-child(4) .menu a[href$="/about"]::after {
+    content: "about-us.md";
+}
+
+#header .primary.navigation > li:nth-child(4) .menu a[href$="/admin_posts"]::after {
+    content: "news.md";
+}
+
+#header .primary.navigation > li:nth-child(4) .menu a[href$="/faq"]::after {
+    content: "faq.md";
+}
+
+#header .primary.navigation > li:nth-child(4) .menu a[href$="/wrangling_guidelines"]::after {
+    content: "wrangling-guidelines.md";
+}
+
+#header .primary.navigation > li:nth-child(4) .menu a[href$="/donate"]::after {
+    content: "donate-or-volunteer.md";
+}
+
+#header .primary.navigation > li:nth-child(4) .menu li::after {
+    content: "M";
+    position: absolute;
+    top: 0;
+    right: 12px;
+    line-height: var(--row-h);
+    color: var(--yellow-02);
+    font-size: var(--s-12);
+    font-weight: var(--w-bold);
+}
+
+#header .primary.navigation > li:nth-child(4) .menu li:nth-child(2)::before {
+    content: "Changes";
+    position: absolute;
+    top: -44px;
+    left: 0;
+    right: 0;
+    height: var(--row-h);
+    line-height: var(--row-h);
+    padding: 0 0 0 22px;
+    color: var(--base-05);
+    font-size: var(--s-11);
+    font-weight: var(--w-bold);
+    text-transform: uppercase;
+    background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/navigation/2x_web/ic_expand_more_white_24dp.png");
+    background-repeat: no-repeat;
+    background-position: 4px center;
+    background-size: 16px 16px;
+}
+
+#header .primary.navigation > li:nth-child(4) .menu li:first-child::before {
+    content: "Commit";
+    position: absolute;
+    top: -56px;
+    left: 20px;
+    right: 12px;
+    height: 26px;
+    line-height: 26px;
+    text-align: center;
+    background-color: var(--blue-10);
+    color: var(--base-01);
+    font-size: var(--s-13);
+}
+
 #header .primary.navigation .menu a {
     display: block;
     height: var(--row-h);
     line-height: var(--row-h);
-    padding: 0 20px;
     border: none;
     background-color: transparent;
     color: var(--base-05);
