@@ -109,25 +109,6 @@
     --s-20: 20px;
     --s-26: 26px;
 
-    /* icons (from material-design-icons cdn files: https://cdn.jsdelivr.net/npm/material-design-icons@3.0.1/) */
-
-    /* --icon-menu: url("https://cdn.jsdelivr.net/npm/material-design-icons/navigation/2x_web/ic_menu_white_24dp.png");
-    --icon-book: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_book_white_24dp.png");
-    --icon-person: url("https://cdn.jsdelivr.net/npm/material-design-icons/social/2x_web/ic_person_white_24dp.png");
-    --icon-movie: url("https://cdn.jsdelivr.net/npm/material-design-icons/av/2x_web/ic_movie_white_24dp.png");
-    --icon-music: url("https://cdn.jsdelivr.net/npm/material-design-icons/image/2x_web/ic_music_note_white_24dp.png");
-    --icon-desc: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_description_white_24dp.png");
-    --icon-games: url("https://cdn.jsdelivr.net/npm/material-design-icons/hardware/2x_web/ic_videogame_asset_white_24dp.png");
-    --icon-notes: url("https://cdn.jsdelivr.net/npm/material-design-icons/av/2x_web/ic_note_white_24dp.png");
-    --icon-bookmark: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_bookmark_white_24dp.png");
-    --icon-tag: url("https://cdn.jsdelivr.net/npm/material-design-icons/maps/2x_web/ic_local_offer_white_24dp.png");
-    --icon-db: url("https://cdn.jsdelivr.net/npm/material-design-icons/device/2x_web/ic_storage_white_24dp.png");
-    --icon-info: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_info_white_24dp.png");
-    --icon-news: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_chrome_reader_mode_white_24dp.png");
-    --icon-help: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_help_white_24dp.png");
-    --icon-policy: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_verified_user_white_24dp.png");
-    --icon-volunteer: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_favorite_white_24dp.png"); */
-
     /* layout */
     --titlebar-h: 35px;
     --search-w: 418px;
@@ -232,7 +213,8 @@ input[type="submit"]:hover {
 
 /* --- icons --- */
 
-#header .primary.navigation .menu a[href$="/media"] {
+#header .primary.navigation .menu a[href$="/media"],
+.splash .browse a[href$="/media"] {
     background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/navigation/2x_web/ic_menu_white_24dp.png");
 }
 
@@ -240,34 +222,45 @@ input[type="submit"]:hover {
 #header .primary.navigation .menu a[href*="/media/Books"],
 #header .primary.navigation .menu a[href*="/media/Cartoons"],
 #header .primary.navigation .menu a[href$="/works"],
-#header .primary.navigation .menu a[href$="/works/search"] {
+#header .primary.navigation .menu a[href$="/works/search"],
+.splash .browse a[href*="/media/Anime"],
+.splash .browse a[href*="/media/Books"],
+.splash .browse a[href*="/media/Cartoons"] {
     background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_book_white_24dp.png");
 }
 
 #header .primary.navigation .menu a[href*="/media/Celebrities"],
-#header .primary.navigation .menu a[href$="/people/search"] {
+#header .primary.navigation .menu a[href$="/people/search"],
+.splash .browse a[href*="/media/Celebrities"] {
     background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/social/2x_web/ic_person_white_24dp.png");
 }
 
 #header .primary.navigation .menu a[href*="/media/Movies"],
 #header .primary.navigation .menu a[href*="/media/Theater"],
-#header .primary.navigation .menu a[href*="/media/TV"] {
+#header .primary.navigation .menu a[href*="/media/TV"],
+.splash .browse a[href*="/media/Movies"],
+.splash .browse a[href*="/media/Theater"],
+.splash .browse a[href*="/media/TV"] {
     background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/av/2x_web/ic_movie_white_24dp.png");
 }
 
-#header .primary.navigation .menu a[href*="/media/Music"] {
+#header .primary.navigation .menu a[href*="/media/Music"],
+.splash .browse a[href*="/media/Music"] {
     background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/image/2x_web/ic_music_note_white_24dp.png");
 }
 
-#header .primary.navigation .menu a[href*="/media/Other"] {
+#header .primary.navigation .menu a[href*="/media/Other"],
+.splash .browse a[href*="/media/Other"] {
     background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/action/2x_web/ic_description_white_24dp.png");
 }
 
-#header .primary.navigation .menu a[href*="/media/Video"] {
+#header .primary.navigation .menu a[href*="/media/Video"],
+.splash .browse a[href*="/media/Video"] {
     background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/hardware/2x_web/ic_videogame_asset_white_24dp.png");
 }
 
-#header .primary.navigation .menu a[href*="/media/Uncategorized"] {
+#header .primary.navigation .menu a[href*="/media/Uncategorized"],
+.splash .browse a[href*="/media/Uncategorized"] {
     background-image: url("https://cdn.jsdelivr.net/npm/material-design-icons/av/2x_web/ic_note_white_24dp.png");
 }
 
@@ -570,10 +563,7 @@ input[type="submit"]:hover {
 }
 
 #header .primary.navigation > li:nth-child(3) .menu li:nth-child(2)::after { content: "archive-of-our-own"; }
-
-#header .primary.navigation > li:nth-child(4) > .menu::after {
-    content: "Message (Ctrl+Enter to commit)";
-}
+#header .primary.navigation > li:nth-child(4) > .menu::after { content: "Message (Ctrl+Enter to commit)"; }
 
 #header .primary.navigation > li:nth-child(4) .menu li:first-child {
     margin-top: 56px;
@@ -847,6 +837,177 @@ input[type="submit"]:hover {
 #footer .menu form {
     margin: 0;
 }
+
+/* --- homepage --- */
+
+.splash {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 48px 64px;
+    overflow: hidden;
+}
+
+.splash .intro {
+    clear: both;
+    margin-bottom: 32px;
+}
+
+.splash .intro > .heading {
+    margin: 0 0 4px;
+    font-size: var(--s-26);
+    font-weight: var(--w-normal);
+    color: var(--base-03);
+}
+
+.splash .intro p {
+    margin: 0 0 4px;
+    color: var(--base-08);
+}
+
+.splash .browse a {
+    padding-left: 22px;
+    background-repeat: no-repeat;
+    background-position: left center;
+    background-size: 16px 16px;
+}
+
+.splash > .browse,
+.splash > .favorite,
+.splash > .social {
+    float: left;
+    clear: left;
+    width: 40%;
+    margin-bottom: 32px;
+}
+
+.splash > .news,
+.splash > .readings,
+.splash > .messages {
+    float: right;
+    clear: right;
+    width: 52%;
+    margin-bottom: 32px;
+}
+
+.splash .module > .heading {
+    margin: 0 0 8px;
+    font-size: var(--s-20);
+    font-weight: var(--w-normal);
+    color: var(--base-05);
+}
+
+.splash .module > .heading .link {
+    margin-left: 8px;
+    font-size: var(--s-13);
+}
+
+.splash .module ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.splash .note {
+    margin: 0 0 8px;
+    color: var(--base-08);
+}
+
+.splash .browse li,
+.splash .favorite li,
+.splash .social li {
+    line-height: 24px;
+}
+
+.splash .social .resp-sharing-button__icon {
+    display: none;
+}
+
+.splash .social a,
+.splash .social .resp-sharing-button {
+    display: inline;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    color: var(--blue-04);
+    font-size: var(--s-13);
+}
+
+.splash .social a:hover .resp-sharing-button {
+    color: var(--blue-03);
+}
+
+.splash .social li::after {
+    margin-left: 8px;
+    color: var(--base-08);
+}
+
+.splash .news .post {
+    margin-bottom: 8px;
+    padding: 12px 16px;
+    background-color: var(--base-26);
+    border: 1px solid var(--base-22);
+    border-radius: 6px;
+}
+
+.splash .news .post:hover {
+    background-color: var(--base-19);
+}
+
+.splash .news .post .header {
+    margin: 0;
+}
+
+.splash .news .post .heading {
+    margin: 0 0 4px;
+    font-size: var(--s-13);
+    font-weight: var(--w-bold);
+}
+
+.splash .news .post .heading a {
+    color: var(--base-03);
+}
+
+.splash .news .meta {
+    margin: 0 0 4px;
+    color: var(--base-08);
+    font-size: var(--s-12);
+}
+
+.splash .news .meta span + span::before {
+    content: " · ";
+}
+
+.splash .news blockquote {
+    max-height: 54px;
+    margin: 0;
+    overflow: hidden;
+    color: var(--base-08);
+}
+
+.splash .news blockquote p {
+    margin: 0;
+}
+
+.splash .news .jump {
+    margin: 6px 0 0;
+}
+
+.splash > .news {
+    position: relative;
+    padding-bottom: 24px;
+}
+
+.splash > .news > .heading .link {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    margin-left: 0;
+}
+
+
 /* unsure which classes will use these atm */
 /* font-mono: Menlo, Monaco, 'Courier New', monospace; */
 
